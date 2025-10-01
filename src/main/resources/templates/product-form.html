@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Добавить продукт</title>
+  <style>
+    :root {
+      --primary: #007bff;
+      --primary-dark: #0056b3;
+      --danger: #dc3545;
+      --success: #28a745;
+      --bg-light: #f9f9f9;
+      --card-bg: #fff;
+      --field-bg: #f6f7fb;
+      --text-dark: #333;
+      --border: #e3e6ea;
+      --shadow: 0 2px 10px rgba(0,0,0,0.08);
+      --radius: 10px;
+    }
+    body {
+      background: var(--bg-light);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 40px 0;
+      color: var(--text-dark);
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 32px 18px 32px;
+    }
+    h1 {
+      margin: 0 0 22px 0;
+      color: var(--primary);
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+    label {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--field-bg);
+      resize: vertical;
+      margin-bottom: 3px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 64px;
+      max-height: 250px;
+    }
+    select[multiple] {
+      height: 76px;
+    }
+    .error {
+      color: var(--danger);
+      font-size: 0.97em;
+      margin-top: -2px;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    button[type="submit"] {
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 0;
+      border: none;
+      font-size: 1.08rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      transition: background 0.14s;
+    }
+    button[type="submit"]:hover { background: var(--primary-dark); }
+
+    .back-link {
+      display: block;
+      text-align: right;
+      margin-top: 15px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.12s;
+    }
+    .back-link:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Добавить/Редактировать продукт</h1>
+  <form th:action="@{/products/save}" th:object="${product}" method="post">
+    <div>
+      <label>Название:</label>
+      <input type="text" th:field="*{name}" />
+      <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+    </div>
+    <div>
+      <label>Описание:</label>
+      <textarea th:field="*{description}"></textarea>
+      <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error"></div>
+    </div>
+    <div>
+      <label>Цена:</label>
+      <input type="number" step="0.01" th:field="*{price}" />
+      <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="error"></div>
+    </div>
+    <div>
+      <label>Категория:</label>
+      <select th:field="*{category.id}">
+        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+      </select>
+    </div>
+    <div>
+      <label>Теги:</label>
+      <select multiple="multiple" th:field="*{tags}">
+        <option th:each="tag : ${tags}" th:value="${tag.id}" th:text="${tag.name}"></option>
+      </select>
+    </div>
+    <button type="submit">Сохранить</button>
+  </form>
+  <a href="/products/list" class="back-link">Назад к списку</a>
+</div>
+</body>
+</html>
