@@ -9,10 +9,12 @@ import java.util.Set;
 @Entity
 @Table(name = "tags")
 public class Tag {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min = 2, max = 50)
+    @NotBlank(message = "Название тега обязательно")
+    @Size(min = 2, max = 50, message = "Название тега должно быть от 2 до 50 символов")
     private String name;
 
     private boolean deleted = false;
@@ -20,15 +22,41 @@ public class Tag {
     @ManyToMany(mappedBy = "tags")
     private Set<Product> products = new HashSet<>();
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Tag() {}
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public Tag(String name) {
+        this.name = name;
+    }
 
-    public boolean isDeleted() { return deleted; }
-    public void setDeleted(boolean deleted) { this.deleted = deleted; }
+    public Long getId() {
+        return id;
+    }
 
-    public Set<Product> getProducts() { return products; }
-    public void setProducts(Set<Product> products) { this.products = products; }
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public Set<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(Set<Product> products) {
+        this.products = products;
+    }
 }

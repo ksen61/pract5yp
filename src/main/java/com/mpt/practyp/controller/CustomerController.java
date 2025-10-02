@@ -22,6 +22,7 @@ public class CustomerController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+
     private static final int PAGE_SIZE = 10;
 
     @GetMapping("/list")

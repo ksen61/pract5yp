@@ -22,6 +22,7 @@ public class ManagerController {
     private CategoryRepository categoryRepository;
 
     @Autowired
+
     private TagRepository tagRepository;
 
     @GetMapping("/dashboard")
